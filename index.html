@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Continental Closet | Project 1 in Accra, Ghana &amp; Global Vision</title>
+  <meta name="description" content="Continental Closet is a youth-led initiative co-founded by Jason Owusu-Akyaw and Kayla Amoo providing dignified clothing and hygiene essentials for all ages, starting with Project 1 in Accra, Ghana and growing toward donations and community projects around the world." />
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & Design Tokens -->
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            closet: {
+              green: '#006B3F',
+              red: '#CE1126',
+              yellow: '#FCD116',
+              ink: '#1A1A1A',
+              muted: '#5A5A5A',
+              warm: '#FBF9F5'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --surface-white: #FFFFFF;
+      --surface-warm: #FBF9F5;
+      --text-ink: #1A1A1A;
+      --text-muted: #5A5A5A;
+      --accent-green: #006B3F;
+      --accent-red: #CE1126;
+      --accent-yellow: #FCD116;
+    }
+
+    body {
+      background-color: var(--surface-white);
+      color: var(--text-ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .portrait-frame {
+      aspect-ratio: 4 / 5;
+      width: 100%;
+      overflow: hidden;
+      background-color: #FBF9F5;
+      position: relative;
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#1A1A1A] antialiased selection:bg-[#FCD116] selection:text-[#1A1A1A]">
+  <!-- Non-blocking toast message bar -->
+  <div id="toast-bar" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-sm items-center gap-2.5 rounded-2xl border border-neutral-200 bg-[#1A1A1A] px-4 py-3 text-xs font-medium text-white shadow-lg">
+    <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#FCD116]"></span>
+    <span id="toast-text">Updated</span>
+  </div>
+
+  <!-- HEADER & NAVIGATION -->
+  <header class="sticky top-0 z-40 border-b border-neutral-200/80 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-3 focus:outline-none">
+        <svg class="h-11 w-11 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Continental Closet Hanger-over-CC Logo">
+          <circle cx="60" cy="60" r="56" fill="#FFFFFF" />
+          <path d="M 20.5 82.5 A 45 45 0 0 1 58.2 15.1" stroke="#CE1126" stroke-width="7.5" stroke-linecap="butt" />
+          <path d="M 61.8 15.1 A 45 45 0 0 1 99.5 82.5" stroke="#FCD116" stroke-width="7.5" stroke-linecap="butt" />
+          <path d="M 97.5 85.5 A 45 45 0 0 1 22.5 85.5" stroke="#006B3F" stroke-width="7.5" stroke-linecap="butt" />
+          <path d="M 55.5 36.5 C 55.5 32.5 64.5 32.5 64.5 37.5 C 64.5 40.5 60 42 60 45.5" stroke="#1A1A1A" stroke-width="3.4" stroke-linecap="round" />
+          <path d="M 41 55.5 L 60 45.5 L 79 55.5" stroke="#1A1A1A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 57 56.5 A 13.5 13.5 0 1 0 57 75.5" stroke="#1A1A1A" stroke-width="5.2" stroke-linecap="round" />
+          <path d="M 81 56.5 A 13.5 13.5 0 1 0 81 75.5" stroke="#1A1A1A" stroke-width="5.2" stroke-linecap="round" />
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-display text-base font-extrabold tracking-tight text-[#1A1A1A] sm:text-lg">Continental Closet</span>
+          <span class="text-xs font-medium text-[#5A5A5A]">Project 1: Accra, Ghana &bull; Global Vision &bull; Jason Owusu-Akyaw &amp; Kayla Amoo</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden items-center gap-6 md:flex" aria-label="Primary Navigation">
+        <a href="#mission" class="text-sm font-medium text-[#5A5A5A] transition hover:text-[#006B3F]">Mission &amp; How It Works</a>
+        <a href="#story" class="text-sm font-medium text-[#5A5A5A] transition hover:text-[#006B3F]">Our Story</a>
+        <a href="#standards" class="text-sm font-medium text-[#5A5A5A] transition hover:text-[#006B3F]">Standards</a>
+        <a href="#donate" class="text-sm font-medium text-[#5A5A5A] transition hover:text-[#006B3F]">Donate</a>
+        <a href="#faq" class="text-sm font-medium text-[#5A5A5A] transition hover:text-[#006B3F]">FAQ</a>
+        <a href="#contact" class="text-sm font-medium text-[#5A5A5A] transition hover:text-[#006B3F]">Contact</a>
+      </nav>
+
+      <!-- Mobile Navigation Toggle -->
+      <button id="nav-toggle-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu" class="inline-flex items-center justify-center rounded-xl p-2.5 text-[#1A1A1A] transition hover:bg-[#FBF9F5] md:hidden">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden border-t border-neutral-100 bg-white px-4 pb-4 pt-2 md:hidden">
+      <div class="flex flex-col space-y-1">
+        <a href="#mission" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-medium text-[#1A1A1A] hover:bg-[#FBF9F5]">Mission &amp; How It Works</a>
+        <a href="#story" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-medium text-[#1A1A1A] hover:bg-[#FBF9F5]">Our Story</a>
+        <a href="#standards" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-medium text-[#1A1A1A] hover:bg-[#FBF9F5]">Standards</a>
+        <a href="#donate" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-medium text-[#1A1A1A] hover:bg-[#FBF9F5]">Donate</a>
+        <a href="#faq" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-medium text-[#1A1A1A] hover:bg-[#FBF9F5]">FAQ</a>
+        <a href="#contact" class="mobile-link rounded-xl px-3 py-2.5 text-sm font-medium text-[#1A1A1A] hover:bg-[#FBF9F5]">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO SECTION -->
+    <section class="border-b border-neutral-200/80 bg-white py-14 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <span class="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-[#FBF9F5] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#006B3F]">
+              <span class="h-2 w-2 rounded-full bg-[#CE1126]"></span>
+              Youth-Led Initiative &bull; Project 1 in Accra, Ghana
+            </span>
+            <h1 class="mt-5 font-display text-4xl font-extrabold tracking-tight text-[#1A1A1A] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
+              Dignified <span class="text-[#006B3F]">Clothing</span> &amp; <span class="text-[#CE1126]">Hygiene</span> Essentials for All Ages.
+            </h1>
+            <p class="mt-5 max-w-2xl text-base leading-relaxed text-[#5A5A5A] sm:text-lg">
+              Co-founded by Jason Owusu-Akyaw and Kayla Amoo, Continental Closet is a youth-led initiative providing dignified clothing and hygiene essentials for people of all ages. Our work begins with Project 1 in Accra, Ghana, with long-term growth toward donations and community projects around the world.
+            </p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a href="#mission" class="inline-flex items-center justify-center rounded-xl bg-[#006B3F] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-[#006B3F] focus:ring-offset-2">
+                Explore Mission &amp; How It Works
+              </a>
+              <a href="#contact" class="inline-flex items-center justify-center rounded-xl border border-neutral-300 bg-[#FBF9F5] px-6 py-3.5 text-sm font-semibold text-[#1A1A1A] transition hover:border-[#1A1A1A] hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-[#1A1A1A] focus:ring-offset-2">
+                Send an Email Inquiry
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Emblem Card -->
+          <div class="lg:col-span-5">
+            <div class="mx-auto max-w-sm rounded-3xl border border-neutral-200 bg-[#FBF9F5] p-8 text-center">
+              <svg class="mx-auto h-44 w-44 sm:h-48 sm:w-48" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Continental Closet Emblem">
+                <circle cx="60" cy="54" r="46" fill="#FFFFFF" />
+                <path d="M 21.5 75.5 A 44 44 0 0 1 58.2 10.1" stroke="#CE1126" stroke-width="7" stroke-linecap="butt" />
+                <path d="M 61.8 10.1 A 44 44 0 0 1 98.5 75.5" stroke="#FCD116" stroke-width="7" stroke-linecap="butt" />
+                <path d="M 96.6 78.5 A 44 44 0 0 1 23.4 78.5" stroke="#006B3F" stroke-width="7" stroke-linecap="butt" />
+                <path d="M 55.5 31.5 C 55.5 27.5 64.5 27.5 64.5 32.5 C 64.5 35.5 60 37 60 40.5" stroke="#1A1A1A" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M 42 50 L 60 40.5 L 78 50" stroke="#1A1A1A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 57 51 A 12.5 12.5 0 1 0 57 69" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round" />
+                <path d="M 80 51 A 12.5 12.5 0 1 0 80 69" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round" />
+                <text x="60" y="114" text-anchor="middle" fill="#1A1A1A" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.6">
+                  CONTINENTAL CLOSET
+                </text>
+              </svg>
+              <div class="mx-auto my-5 flex h-1.5 w-32 overflow-hidden rounded-full">
+                <div class="w-1/3 bg-[#CE1126]"></div>
+                <div class="w-1/3 bg-[#FCD116]"></div>
+                <div class="w-1/3 bg-[#006B3F]"></div>
+              </div>
+              <p class="font-display text-sm font-bold text-[#1A1A1A]">Clothing &amp; Hygiene for All Ages</p>
+              <p class="mt-1 text-xs text-[#5A5A5A]">Project 1 in Accra, Ghana &bull; Growing Worldwide</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MISSION & HOW IT WORKS SECTION -->
+    <section id="mission" class="border-b border-neutral-200/80 bg-[#FBF9F5] py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#006B3F]">Mission &amp; How It Works</span>
+          <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#1A1A1A] sm:text-4xl">Dignified Support Starting in Accra, Ghana</h2>
+          <p class="mt-4 text-base leading-relaxed text-[#5A5A5A]">
+            Every person deserves clothing and hygiene essentials that honor their comfort, health, and dignity. Continental Closet starts with Project 1 in Accra, Ghana, establishing a clear, respectful process before growing toward donations and community projects around the world.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-2xl border border-neutral-200 bg-white p-6">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#006B3F]/10 font-display text-xs font-extrabold text-[#006B3F]">01</span>
+            <h3 class="mt-4 font-display text-lg font-bold text-[#1A1A1A]">Identify Community Needs</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5A5A5A]">Begin with Project 1 in Accra, Ghana, focusing on practical clothing and hygiene essentials needed across age groups with respect and care.</p>
+          </div>
+          <div class="rounded-2xl border border-neutral-200 bg-white p-6">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#CE1126]/10 font-display text-xs font-extrabold text-[#CE1126]">02</span>
+            <h3 class="mt-4 font-display text-lg font-bold text-[#1A1A1A]">Curate With Dignity</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5A5A5A]">Sort and organize clean, wearable clothing alongside sealed personal hygiene essentials so every item is ready to be received with pride.</p>
+          </div>
+          <div class="rounded-2xl border border-neutral-200 bg-white p-6">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FCD116]/35 font-display text-xs font-extrabold text-[#1A1A1A]">03</span>
+            <h3 class="mt-4 font-display text-lg font-bold text-[#1A1A1A]">Deliver Thoughtfully</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5A5A5A]">Distribute essentials through organized, community-minded coordination that prioritizes warmth, accessibility, and individual dignity.</p>
+          </div>
+          <div class="rounded-2xl border border-neutral-200 bg-white p-6">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#006B3F]/10 font-display text-xs font-extrabold text-[#006B3F]">04</span>
+            <h3 class="mt-4 font-display text-lg font-bold text-[#1A1A1A]">Grow Around the World</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5A5A5A]">Carry lessons from Project 1 in Accra, Ghana into long-term growth toward donations and community projects around the world.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OUR STORY SECTION -->
+    <section id="story" class="border-b border-neutral-200/80 bg-white py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#CE1126]">Our Story</span>
+          <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#1A1A1A] sm:text-4xl">Meet Jason Owusu-Akyaw &amp; Kayla Amoo</h2>
+          <p class="mt-4 text-base leading-relaxed text-[#5A5A5A]">
+            Continental Closet is a youth-led initiative co-founded by Jason Owusu-Akyaw and Kayla Amoo. Starting with Project 1 in Accra, Ghana, we aim to grow over time toward donations and community projects around the world while providing dignified clothing and hygiene essentials for all ages.
+          </p>
+        </div>
+
+        <div class="mt-10 rounded-2xl border border-neutral-200 bg-[#FBF9F5] p-6 sm:p-10" id="why">
+          <h3 class="font-display text-2xl font-extrabold text-[#1A1A1A] sm:text-3xl">Why We Started Continental Closet</h3>
+          <div class="mt-5 grid gap-x-10 gap-y-4 text-base leading-relaxed text-[#5A5A5A] md:grid-cols-2">
+            <p>We started Continental Closet because we wanted to make a difference and help people in a way that can have a real impact on their lives. We believe everyone deserves to have access to clothing, no matter their age, background, or situation. Clothing is something people need every day, and we want to help make it easier for those who may not always have access to it.</p>
+            <p>As two Ghanaian cousins with connections to both the United States and Ghana, we saw an opportunity to bring people and communities together through something as simple as clothing. We wanted to take an idea we had and turn it into something bigger that could help others.</p>
+            <p>We decided to start in Frederick, Maryland, and focus our first project on helping communities in Accra, Ghana. Our goal is to collect clothing from people who are willing to donate and get it to people who need it.</p>
+            <p>We also started Continental Closet to show that you don't have to be older or have a lot of resources to make a difference. Sometimes, all it takes is an idea, a goal, and the willingness to start.</p>
+            <p>We know we can't help everyone overnight, which is why we want to take things one step at a time. We hope to grow, build connections, and reach more communities in the future.</p>
+            <p>At the end of the day, we just want to bring people together, help others, and make a difference one donation at a time.</p>
+          </div>
+          <p class="mt-6 font-display text-lg font-bold text-[#006B3F]">Clothing the World. Connecting Humanity.</p>
+        </div>
+
+        <div class="mt-10 grid gap-8 md:grid-cols-2">
+          <!-- Co-Founder 1: Jason Owusu-Akyaw -->
+          <article class="overflow-hidden rounded-2xl border border-neutral-200 bg-[#FBF9F5]">
+            <div class="portrait-frame">
+              <img id="jason-img" src="./Jason.jpg" alt="Jason Owusu-Akyaw" class="portrait-img" onerror="this.style.display='none'; document.getElementById('jason-initials').classList.remove('hidden');" />
+              <div id="jason-initials" class="hidden flex h-full w-full flex-col items-center justify-center bg-[#006B3F]/10 p-6 text-center">
+                <span class="flex h-20 w-20 items-center justify-center rounded-full bg-[#006B3F] font-display text-2xl font-extrabold text-white">JO</span>
+                <span class="mt-3 font-display text-sm font-bold text-[#1A1A1A]">Jason Owusu-Akyaw</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-xl font-bold text-[#1A1A1A]">Jason Owusu-Akyaw</h3>
+              <p class="mt-0.5 text-xs font-semibold uppercase tracking-wider text-[#006B3F]">Co-Founder</p>
+              <p class="mt-3 text-sm leading-relaxed text-[#5A5A5A]">
+                Jason is a hospital volunteer at both the information desk and nursing unit, an early college student at Frederick Community College fully enrolled in college courses, and a member of the Student Leadership Council and Student Advisory Board of Frederick Community College.
+              </p>
+            </div>
+          </article>
+
+          <!-- Co-Founder 2: Kayla Amoo -->
+          <article class="overflow-hidden rounded-2xl border border-neutral-200 bg-[#FBF9F5]">
+            <div class="portrait-frame">
+              <img id="kayla-img" src="./Kayla.jpg" alt="Kayla Amoo" class="portrait-img" onerror="this.style.display='none'; document.getElementById('kayla-initials').classList.remove('hidden');" />
+              <div id="kayla-initials" class="hidden flex h-full w-full flex-col items-center justify-center bg-[#CE1126]/10 p-6 text-center">
+                <span class="flex h-20 w-20 items-center justify-center rounded-full bg-[#CE1126] font-display text-2xl font-extrabold text-white">KA</span>
+                <span class="mt-3 font-display text-sm font-bold text-[#1A1A1A]">Kayla Amoo</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-xl font-bold text-[#1A1A1A]">Kayla Amoo</h3>
+              <p class="mt-0.5 text-xs font-semibold uppercase tracking-wider text-[#CE1126]">Co-Founder</p>
+              <p id="kayla-bio" class="mt-3 text-sm leading-relaxed text-[#5A5A5A]">
+                Kayla is a hospital volunteer at the information desk, an IB student and the captain of her swim team. She brings steady dedication, team spirit and thoughtful care to her studies, athletics and community service.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CLOTHING & HYGIENE STANDARDS SECTION -->
+    <section id="standards" class="border-b border-neutral-200/80 bg-[#FBF9F5] py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#006B3F]">Clothing &amp; Hygiene Standards</span>
+          <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#1A1A1A] sm:text-4xl">Care, Cleanliness, and Dignity in Every Item</h2>
+          <p class="mt-4 text-base leading-relaxed text-[#5A5A5A]">
+            Every piece of clothing and every hygiene essential shared through Continental Closet is held to clear, respectful standards for people of all ages—starting with Project 1 in Accra, Ghana and carrying forward into future donations and community projects around the world.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <div class="rounded-2xl border border-neutral-200 bg-white p-6">
+            <div class="h-1.5 w-12 rounded-full bg-[#006B3F]"></div>
+            <h3 class="mt-4 font-display text-lg font-bold text-[#1A1A1A]">Dignified Clothing for All Ages</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5A5A5A]">Clothing for children, youth, and adults must be clean, intact, and free of heavy wear, stains, or damage so recipients receive items they can wear with confidence.</p>
+          </div>
+          <div class="rounded-2xl border border-neutral-200 bg-white p-6">
+            <div class="h-1.5 w-12 rounded-full bg-[#CE1126]"></div>
+            <h3 class="mt-4 font-display text-lg font-bold text-[#1A1A1A]">Safe Hygiene Essentials</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5A5A5A]">Personal hygiene essentials must be new, unused, unexpired, and in intact protective packaging to protect health, comfort, and sanitation.</p>
+          </div>
+          <div class="rounded-2xl border border-neutral-200 bg-white p-6">
+            <div class="h-1.5 w-12 rounded-full bg-[#FCD116]"></div>
+            <h3 class="mt-4 font-display text-lg font-bold text-[#1A1A1A]">Respectful Sorting &amp; Care</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#5A5A5A]">Items are sorted thoughtfully by category and age group, avoiding unsuitable items and treating every community member with genuine respect.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DONATE SECTION -->
+    <section id="donate" class="border-b border-neutral-200/80 bg-white py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#006B3F]">Donate Items</span>
+          <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#1A1A1A] sm:text-4xl">Donation drop-offs are coming soon</h2>
+          <p class="mt-4 text-base leading-relaxed text-[#5A5A5A]">
+            Our donation program is still in progress, and we're working out drop-off locations in the Frederick, Maryland area. Want to be the first to know when we open? Send us a note and we'll reach out as soon as details are ready.
+          </p>
+          <a href="#contact" class="mt-6 inline-flex items-center justify-center rounded-xl bg-[#006B3F] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#005a35]">Get Notified</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE FAQ ACCORDION -->
+    <section id="faq" class="border-b border-neutral-200/80 bg-white py-16 sm:py-20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#006B3F]">FAQ</span>
+          <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#1A1A1A] sm:text-4xl">Frequently Asked Questions</h2>
+          <p class="mt-3 text-base text-[#5A5A5A]">Key details about Project 1 in Accra, Ghana, our clothing and hygiene focus, and our growth around the world.</p>
+        </div>
+
+        <div class="mt-10 divide-y divide-neutral-200 rounded-2xl border border-neutral-200 bg-[#FBF9F5]">
+          <div class="faq-entry">
+            <button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-bold text-[#1A1A1A] transition hover:bg-white/70" aria-expanded="true">
+              <span>What is Project 1 in Accra, Ghana, and how does Continental Closet grow?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 rotate-180 text-[#006B3F] transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-answer px-6 pb-5 text-sm leading-relaxed text-[#5A5A5A]">
+              Project 1 in Accra, Ghana is where Continental Closet begins. It serves as our foundational project for providing dignified clothing and hygiene essentials for all ages, with long-term growth toward donations and community projects around the world.
+            </div>
+          </div>
+
+          <div class="faq-entry">
+            <button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-bold text-[#1A1A1A] transition hover:bg-white/70" aria-expanded="false">
+              <span>Who do clothing and hygiene essentials serve?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-[#5A5A5A] transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-answer hidden px-6 pb-5 text-sm leading-relaxed text-[#5A5A5A]">
+              Continental Closet focuses on dignified clothing and hygiene essentials for people of all ages—children, youth, and adults—with care for cleanliness, quality, and respect.
+            </div>
+          </div>
+
+          <div class="faq-entry">
+            <button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-bold text-[#1A1A1A] transition hover:bg-white/70" aria-expanded="false">
+              <span>How will donations and projects around the world work over time?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-[#5A5A5A] transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-answer hidden px-6 pb-5 text-sm leading-relaxed text-[#5A5A5A]">
+              As Continental Closet builds experience and community support starting with Project 1 in Accra, Ghana, we plan to grow thoughtfully toward donations and additional community projects around the world while maintaining our standards of dignity.
+            </div>
+          </div>
+
+          <div class="faq-entry">
+            <button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-bold text-[#1A1A1A] transition hover:bg-white/70" aria-expanded="false">
+              <span>How can we contact Continental Closet?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-[#5A5A5A] transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-answer hidden px-6 pb-5 text-sm leading-relaxed text-[#5A5A5A]">
+              You can email <a href="mailto:the.continental.closet@gmail.com" class="font-semibold text-[#006B3F] underline">the.continental.closet@gmail.com</a> directly or use the email inquiry form below.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EMAIL INQUIRY SECTION -->
+    <section id="contact" class="bg-[#FBF9F5] py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#CE1126]">Contact</span>
+            <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#1A1A1A] sm:text-4xl">Email Inquiry</h2>
+            <p class="mt-3 text-base leading-relaxed text-[#5A5A5A]">
+              Reach out to Continental Closet at <strong class="text-[#1A1A1A]">the.continental.closet@gmail.com</strong> with questions, partnership ideas, or support for Project 1 in Accra, Ghana and future projects around the world.
+            </p>
+            <div class="mt-6 rounded-2xl border border-neutral-200 bg-white p-5">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#5A5A5A]">Email Address</p>
+              <a href="mailto:the.continental.closet@gmail.com" class="mt-1.5 inline-block break-all font-display text-sm font-bold text-[#006B3F] hover:underline sm:text-base">
+                the.continental.closet@gmail.com
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="rounded-3xl border border-neutral-200 bg-white p-6 sm:p-8">
+              <form id="email-inquiry-form" class="space-y-4">
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="inq-name" class="block text-xs font-semibold uppercase tracking-wider text-[#1A1A1A]">Your Name</label>
+                    <input type="text" id="inq-name" name="inq-name" required placeholder="Your name" class="mt-1.5 w-full rounded-xl border border-neutral-300 bg-[#FBF9F5] px-4 py-2.5 text-sm text-[#1A1A1A] placeholder:text-[#5A5A5A]/70 focus:border-[#006B3F] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#006B3F]/20" />
+                  </div>
+                  <div>
+                    <label for="inq-topic" class="block text-xs font-semibold uppercase tracking-wider text-[#1A1A1A]">Topic</label>
+                    <select id="inq-topic" name="inq-topic" class="mt-1.5 w-full rounded-xl border border-neutral-300 bg-[#FBF9F5] px-4 py-2.5 text-sm text-[#1A1A1A] focus:border-[#006B3F] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#006B3F]/20">
+                      <option value="General Inquiry">General Inquiry</option>
+                      <option value="Project 1: Accra, Ghana">Project 1: Accra, Ghana</option>
+                      <option value="Clothing &amp; Hygiene Essentials">Clothing &amp; Hygiene Essentials</option>
+                      <option value="Donations &amp; Global Projects">Donations &amp; Global Projects</option>
+                      <option value="Community Outreach">Community Outreach</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="inq-message" class="block text-xs font-semibold uppercase tracking-wider text-[#1A1A1A]">Message</label>
+                  <textarea id="inq-message" name="inq-message" rows="4" required placeholder="Write your message to the.continental.closet@gmail.com..." class="mt-1.5 w-full rounded-xl border border-neutral-300 bg-[#FBF9F5] px-4 py-2.5 text-sm text-[#1A1A1A] placeholder:text-[#5A5A5A]/70 focus:border-[#006B3F] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#006B3F]/20"></textarea>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <button type="submit" class="inline-flex items-center justify-center rounded-xl bg-[#006B3F] px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-[#006B3F] focus:ring-offset-2">
+                    Open in Email App
+                  </button>
+                  <button type="button" id="copy-inquiry-btn" class="inline-flex items-center justify-center rounded-xl border border-neutral-300 bg-[#FBF9F5] px-5 py-3 text-sm font-semibold text-[#1A1A1A] transition hover:border-[#1A1A1A] hover:bg-neutral-100">
+                    Copy Email Message
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER WITH INSTAGRAM, FACEBOOK & EMAIL -->
+  <footer class="border-t border-neutral-200 bg-white py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <svg class="h-10 w-10 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Continental Closet Logo">
+          <circle cx="60" cy="60" r="56" fill="#FFFFFF" />
+          <path d="M 20.5 82.5 A 45 45 0 0 1 58.2 15.1" stroke="#CE1126" stroke-width="7.5" stroke-linecap="butt" />
+          <path d="M 61.8 15.1 A 45 45 0 0 1 99.5 82.5" stroke="#FCD116" stroke-width="7.5" stroke-linecap="butt" />
+          <path d="M 97.5 85.5 A 45 45 0 0 1 22.5 85.5" stroke="#006B3F" stroke-width="7.5" stroke-linecap="butt" />
+          <path d="M 55.5 36.5 C 55.5 32.5 64.5 32.5 64.5 37.5 C 64.5 40.5 60 42 60 45.5" stroke="#1A1A1A" stroke-width="3.4" stroke-linecap="round" />
+          <path d="M 41 55.5 L 60 45.5 L 79 55.5" stroke="#1A1A1A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 57 56.5 A 13.5 13.5 0 1 0 57 75.5" stroke="#1A1A1A" stroke-width="5.2" stroke-linecap="round" />
+          <path d="M 81 56.5 A 13.5 13.5 0 1 0 81 75.5" stroke="#1A1A1A" stroke-width="5.2" stroke-linecap="round" />
+        </svg>
+        <div>
+          <p class="font-display text-sm font-extrabold text-[#1A1A1A]">Continental Closet</p>
+          <a href="mailto:the.continental.closet@gmail.com" class="text-xs text-[#5A5A5A] hover:text-[#006B3F]">
+            the.continental.closet@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <nav aria-label="Footer Social and Email Links" class="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#1A1A1A]">
+        <a href="https://www.instagram.com/the.continental.closet/" target="_blank" rel="noopener noreferrer" aria-label="Continental Closet on Instagram (opens in a new tab)" class="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-[#FBF9F5] px-3.5 py-2 text-[#1A1A1A] transition hover:border-[#006B3F] hover:bg-white hover:text-[#006B3F] focus:outline-none focus:ring-2 focus:ring-[#006B3F] focus:ring-offset-2">
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Instagram</span>
+        </a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Continental Closet on Facebook (opens in a new tab)" class="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-[#FBF9F5] px-3.5 py-2 text-[#1A1A1A] transition hover:border-[#006B3F] hover:bg-white hover:text-[#006B3F] focus:outline-none focus:ring-2 focus:ring-[#006B3F] focus:ring-offset-2">
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5v3.2h2.8V21h3.2z" />
+          </svg>
+          <span>Facebook</span>
+        </a>
+        <a href="mailto:the.continental.closet@gmail.com" aria-label="Email Continental Closet at the.continental.closet@gmail.com" class="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-[#FBF9F5] px-3.5 py-2 text-[#1A1A1A] transition hover:border-[#006B3F] hover:bg-white hover:text-[#006B3F] focus:outline-none focus:ring-2 focus:ring-[#006B3F] focus:ring-offset-2">
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Email</span>
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Hidden textarea for clipboard copy fallback -->
+  <textarea id="copy-buffer" class="sr-only" aria-hidden="true" tabindex="-1"></textarea>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toastBar = document.getElementById('toast-bar');
+      const toastText = document.getElementById('toast-text');
+      let toastTimeout;
+
+      function notify(message) {
+        if (!toastBar || !toastText) return;
+        toastText.textContent = message;
+        toastBar.classList.remove('hidden');
+        toastBar.classList.add('flex');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBar.classList.add('hidden');
+          toastBar.classList.remove('flex');
+        }, 2800);
+      }
+
+      // Mobile navigation toggle
+      const navToggleBtn = document.getElementById('nav-toggle-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      if (navToggleBtn && mobileMenu) {
+        navToggleBtn.addEventListener('click', () => {
+          const expanded = navToggleBtn.getAttribute('aria-expanded') === 'true';
+          navToggleBtn.setAttribute('aria-expanded', String(!expanded));
+          mobileMenu.classList.toggle('hidden');
+        });
+        mobileLinks.forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            navToggleBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Interactive FAQ accordion
+      const faqButtons = document.querySelectorAll('.faq-btn');
+      faqButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const entry = button.closest('.faq-entry');
+          const answer = entry ? entry.querySelector('.faq-answer') : null;
+          const chevron = button.querySelector('.faq-chevron');
+          const isOpen = button.getAttribute('aria-expanded') === 'true';
+          button.setAttribute('aria-expanded', String(!isOpen));
+          if (answer) {
+            answer.classList.toggle('hidden', isOpen);
+          }
+          if (chevron) {
+            chevron.classList.toggle('rotate-180', !isOpen);
+            chevron.classList.toggle('text-[#006B3F]', !isOpen);
+            chevron.classList.toggle('text-[#5A5A5A]', isOpen);
+          }
+        });
+      });
+
+      // Email inquiry submission and clipboard copy
+      function getInquiryValues() {
+        const nameEl = document.getElementById('inq-name');
+        const topicEl = document.getElementById('inq-topic');
+        const msgEl = document.getElementById('inq-message');
+        const name = nameEl ? nameEl.value.trim() : '';
+        const topic = topicEl ? topicEl.value : 'General Inquiry';
+        const message = msgEl ? msgEl.value.trim() : '';
+        const subject = `Continental Closet - ${topic}`;
+        return { name, topic, message, subject };
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        const buffer = document.getElementById('copy-buffer');
+        if (!buffer) return false;
+        try {
+          buffer.value = text;
+          buffer.classList.remove('sr-only');
+          buffer.select();
+          buffer.setSelectionRange(0, 999999);
+          const copied = document.execCommand('copy');
+          buffer.classList.add('sr-only');
+          return copied;
+        } catch (err) {
+          buffer.classList.add('sr-only');
+          return false;
+        }
+      }
+
+      const inquiryForm = document.getElementById('email-inquiry-form');
+      if (inquiryForm) {
+        inquiryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const { name, topic, message, subject } = getInquiryValues();
+          const body = `Hello Continental Closet,\n\nName: ${name}\nTopic: ${topic}\n\n${message}`;
+          const mailtoLink = `mailto:the.continental.closet@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          notify('Opening your email app...');
+          window.location.href = mailtoLink;
+        });
+      }
+
+      const copyInquiryBtn = document.getElementById('copy-inquiry-btn');
+      if (copyInquiryBtn) {
+        copyInquiryBtn.addEventListener('click', () => {
+          const { name, topic, message, subject } = getInquiryValues();
+          const formatted =
+            `To: the.continental.closet@gmail.com\n` +
+            `Subject: ${subject}\n` +
+            `From: ${name || 'Sender'}\n` +
+            `Topic: ${topic}\n\n` +
+            `${message}`;
+          const ok = copyText(formatted);
+          notify(ok ? 'Copied email message to clipboard' : 'Unable to copy automatically');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
